@@ -18,29 +18,40 @@ export default function Ventures() {
 
         <div className="venture-grid">
           {ventures.map((v) => (
-            <article key={v.id} className={`venture venture--${v.id}`}>
-              <div className="venture-media">
+            <article key={v.id} className={`work-card venture${v.dark ? " work-card--dark" : ""}`}>
+              <div className="work-media">
                 <img src={v.display} alt={`${v.name} product screens`} loading="lazy" />
-              </div>
-              <div className="venture-body">
-                <p className={`venture-status${v.status === "Live product" ? " venture-status--live" : ""}`}>
-                  {v.status}
-                </p>
-                <div className="venture-head">
-                  <img className="venture-logo" src={v.logo} alt="" loading="lazy" />
-                  <div>
-                    <h3 className="venture-name">{v.name}</h3>
-                    <p className="venture-role">{v.role}</p>
-                  </div>
+                <div className="work-meta">
+                  <span className="work-type">
+                    <i className={v.icon} aria-hidden="true"></i>
+                    {v.role}
+                  </span>
+                  <span className={`venture-status${v.status === "Live product" ? " venture-status--live" : ""}`}>
+                    {v.status}
+                  </span>
                 </div>
-                <p className="venture-blurb">{v.blurb}</p>
+              </div>
+
+              <div className="work-body">
+                <div className="work-head">
+                  <img className="work-logo" src={v.logo} alt="" loading="lazy" />
+                  <h3 className="work-name">{v.name}</h3>
+                </div>
+                <p className="work-blurb">{v.blurb}</p>
+                <ul className="work-tags" aria-label="Built with">
+                  {v.tags.map(([label, color]) => (
+                    <li key={label} className={`tag tag--${color}`}>
+                      {label}
+                    </li>
+                  ))}
+                </ul>
                 {v.url && (
                   <a
-                    className="lego-btn lego--black"
+                    className="lego-btn lego--white"
                     href={v.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Visit the ${v.name} website`}
+                    aria-label={`Visit product website: ${v.name}`}
                   >
                     Visit product website
                     <i className="fas fa-arrow-right lego-btn-arrow" aria-hidden="true"></i>

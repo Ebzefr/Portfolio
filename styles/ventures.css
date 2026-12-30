@@ -1,6 +1,6 @@
 /* ==================================================================
    VENTURES — "What I'm building": two large cards above the projects
-   Heading styles come from work.css
+   Built on the project card (.work-card in work.css), scaled up
    ================================================================== */
 
 .ventures { padding: clamp(4.5rem, 11vh, 7.5rem) 0 clamp(1rem, 3vh, 2rem); }
@@ -12,66 +12,38 @@
     margin-top: clamp(2rem, 4vw, 3rem);
 }
 
-.venture {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: 26px;
-    background: var(--tint);
-}
-.venture--learnoix { --tint: #e3efff; }
-.venture--dosescan { --tint: #dcf3f2; }
+.venture .work-media { aspect-ratio: 16 / 10; }
+/* shorter fade than the project cards, so the bright scenes stay bright */
+.venture.work-card--dark .work-media::after { height: 14%; }
 
-.venture-media {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 16 / 10;
-    padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) 0;
-}
-.venture-media img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    object-fit: contain;
-}
+.venture .work-body { gap: 1rem; padding: 1.5rem 1.7rem 1.8rem; }
+.venture .work-logo { width: 58px; height: 58px; padding: 7px; object-fit: contain; border-radius: 14px; }
+.venture .work-name { font-size: clamp(1.7rem, 2.8vw, 2.4rem); }
+.venture .work-blurb { font-size: 0.98rem; }
+.venture .work-tags { margin-top: 0; }
+.venture .lego-btn { align-self: flex-start; margin-top: 1.1rem; }
 
-.venture-body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.1rem;
-    padding: clamp(1.4rem, 2.5vw, 2.1rem);
-}
-.venture-head { display: flex; align-items: center; gap: 1rem; }
-.venture-logo { width: 56px; height: 56px; object-fit: contain; }
-.venture-name {
-    margin: 0;
-    font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-    font-weight: 900;
-    font-size: clamp(1.7rem, 2.8vw, 2.4rem);
-    line-height: 1;
-    letter-spacing: -0.05em;
-    color: var(--ink);
-}
-.venture-role { margin: 0.4rem 0 0; font-size: 0.85rem; font-weight: 500; color: #4a4a4a; }
-.venture-blurb { margin: 0 0 0.6rem; max-width: 34em; font-size: 0.98rem; line-height: 1.6; color: #3d3d3d; }
-.venture .lego-btn { margin-top: auto; }
-
-/* status: solid when live, outlined while in development */
+/* status: solid green when live, white while in development */
 .venture-status {
-    margin: 0;
-    padding: 0.45rem 0.8rem;
+    padding: 0.55rem 0.95rem;
     font-size: 0.78rem;
     font-weight: 600;
-    line-height: 1;
+    line-height: 1.2;
+    white-space: nowrap;
     color: var(--ink);
-    border: 1.5px solid rgba(22, 22, 22, 0.55);
+    background: #ffffff;
+    border: 1px solid rgba(22, 22, 22, 0.08);
     border-radius: 999px;
 }
 .venture-status--live { color: #ffffff; background: #167a2f; border-color: #167a2f; }
 
 @media (max-width: 860px) {
     .venture-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    .venture .work-meta { top: 10px; left: 10px; right: 10px; }
+    .venture .work-type,
+    .venture-status { padding: 0.45rem 0.7rem; font-size: 0.7rem; white-space: nowrap; }
+    .venture .work-body { padding: 1.2rem 1.25rem 1.5rem; }
 }
