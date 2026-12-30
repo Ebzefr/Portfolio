@@ -136,15 +136,17 @@
     margin: 1.4rem 0 1.5rem;
     font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
     font-weight: 900;
-    /* the longest role ("a full stack developer.") is ~9.3em wide: always fit it on one line */
-    font-size: clamp(1.9rem, calc(100cqi / 9.7), 4.4rem);
+    /* "an engineer and founder." always fits on one line */
+    font-size: clamp(1.9rem, calc(100cqi / 11.4), 4.4rem);
     line-height: 1.02;
     letter-spacing: -0.05em;
     color: var(--ink);
 }
 
-/* rotating role line */
-.role { display: block; color: #9b9b9b; }
+.about-heading-sub { display: block; color: #6f6f6f; }
+
+/* rotating role line (used under the hero bricks) */
+.role { display: block; color: #6f6f6f; }
 .role-track {
     display: block;
     overflow: hidden;
@@ -175,6 +177,9 @@
     line-height: 1.75;
     color: #555555;
 }
+
+.about-statement p { margin: 0 0 1em; }
+.about-statement p:last-child { margin-bottom: 0; }
 
 .about-pillars {
     display: grid;

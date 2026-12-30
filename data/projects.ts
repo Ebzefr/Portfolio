@@ -1,4 +1,5 @@
 /* Projects shown in the "Some things I've built" carousel.
+   `featured` ones show straight away; the rest appear under "View all projects".
    Images live in public/Assets/cards (compressed copies of the -display / -logo files). */
 
 export type TagColor = "dark" | "blue" | "navy" | "lilac" | "green" | "red" | "yellow";
@@ -16,6 +17,7 @@ export type Project = {
   phoneScreen?: string; // or a single app screen shown inside a phone frame
   live?: string;
   github?: string;
+  featured?: boolean;
   dark?: boolean; // dark card for dark screenshots
 };
 
@@ -24,6 +26,7 @@ const img = (file: string) => `/Assets/cards/${file}`;
 export const projects: Project[] = [
   {
     id: "websecura",
+    featured: true,
     name: "WebSecura",
     type: "Web Security",
     icon: "fas fa-shield-halved",
@@ -38,6 +41,7 @@ export const projects: Project[] = [
   },
   {
     id: "clouddey",
+    featured: true,
     name: "Clouddey",
     type: "Web App",
     icon: "fas fa-globe",
@@ -50,6 +54,7 @@ export const projects: Project[] = [
   },
   {
     id: "matchmind-ai",
+    featured: true,
     name: "MatchMind AI",
     type: "AI · Hackathon",
     icon: "fas fa-futbol",
@@ -64,6 +69,7 @@ export const projects: Project[] = [
   },
   {
     id: "lofis-app",
+    featured: true,
     name: "Lofis App",
     type: "Mobile App",
     icon: "fas fa-mobile-screen",
@@ -75,6 +81,32 @@ export const projects: Project[] = [
     github: "https://github.com/Ebzefr/lofis-app",
   },
   {
+    id: "spotify",
+    featured: true,
+    name: "Spotify Prediction",
+    type: "Data + Web",
+    icon: "fas fa-chart-line",
+    blurb: "Forecasts your next Spotify Wrapped (top artists, songs and minutes) from your listening history.",
+    tags: [["Python", "navy"], ["Jupyter", "yellow"], ["React", "blue"], ["Vercel", "dark"]],
+    logo: img("spotify-prediction-logo.webp"),
+    wideLogo: true,
+    display: img("spotify-prediction-display.webp"),
+    live: "https://spotify-prediction-rosy.vercel.app/",
+    github: "https://github.com/Ebzefr/Spotify-Prediction",
+  },
+  {
+    id: "care-workforce",
+    featured: true,
+    name: "Care Workforce",
+    type: "Data Dashboard",
+    icon: "fas fa-chart-column",
+    blurb: "Power BI dashboard linking UK care staffing, vacancies and turnover to CQC quality ratings by region.",
+    tags: [["Power BI", "yellow"], ["DAX", "dark"], ["Power Query", "green"]],
+    logo: img("care-workforce-logo.webp"),
+    wideLogo: true,
+    display: img("care-workforce-display.webp"),
+  },
+  {
     id: "lofis-web",
     name: "Lofis Restaurant",
     type: "Full-Stack",
@@ -83,8 +115,7 @@ export const projects: Project[] = [
     tags: [["ASP.NET", "navy"], ["C#", "lilac"], ["MS SQL", "red"], ["Tailwind", "blue"]],
     logo: img("lofis-logo.webp"),
     display: img("lofis-display.webp"),
-    live: "https://2223073.win.studentwebserver.co.uk/Lofis",
-    github: "https://github.com/Ebzefr/Lofis-J100152",
+    // No links: the university host is down (503, expired certificate) and the repo is private.
   },
   {
     id: "student-predictor",
@@ -98,19 +129,6 @@ export const projects: Project[] = [
     live: "https://naive-bayes-predictor.streamlit.app/",
     github: "https://github.com/Ebzefr/Naive-Bayes-Predictor",
     dark: true,
-  },
-  {
-    id: "spotify",
-    name: "Spotify Prediction",
-    type: "Data + Web",
-    icon: "fas fa-chart-line",
-    blurb: "Forecasts your next Spotify Wrapped (top artists, songs and minutes) from your listening history.",
-    tags: [["Python", "navy"], ["Jupyter", "yellow"], ["React", "blue"], ["Vercel", "dark"]],
-    logo: img("spotify-prediction-logo.webp"),
-    wideLogo: true,
-    display: img("spotify-prediction-display.webp"),
-    live: "https://spotify-prediction-rosy.vercel.app/",
-    github: "https://github.com/Ebzefr/Spotify-Prediction",
   },
   {
     id: "uk-tech-jobs",
@@ -136,16 +154,5 @@ export const projects: Project[] = [
     display: img("e-commerce-display.webp"),
     live: "https://lookerstudio.google.com/reporting/c8c6d4c2-0522-4052-ad9c-b164149b2aef",
     github: "https://github.com/Ebzefr/Ecomm-Analysis",
-  },
-  {
-    id: "care-workforce",
-    name: "Care Workforce",
-    type: "Data Dashboard",
-    icon: "fas fa-chart-column",
-    blurb: "Power BI dashboard linking UK care staffing, vacancies and turnover to CQC quality ratings by region.",
-    tags: [["Power BI", "yellow"], ["DAX", "dark"], ["Power Query", "green"]],
-    logo: img("care-workforce-logo.webp"),
-    wideLogo: true,
-    display: img("care-workforce-display.webp"),
   },
 ];

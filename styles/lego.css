@@ -250,6 +250,7 @@
 
 /* ---------- Name statement + actions ---------- */
 .hero-title {
+    width: 100%; /* steady width while the role text changes */
     margin: 0;
     font-family: var(--font);
     font-weight: 700;
@@ -263,7 +264,7 @@
 
 .hero-title > span {
     display: block;
-    color: #9b9b9b;
+    color: #6f6f6f;
 }
 
 .hero-dot { color: #f15a24; }

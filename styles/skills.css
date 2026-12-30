@@ -32,6 +32,51 @@
     color: #555555;
 }
 
+/* ---------- Strongest capabilities: white plates with a studded brick edge ---------- */
+.capabilities { margin-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+.capabilities-title {
+    margin: 0 0 1.6rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+.capabilities-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.6rem 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.capability {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.6rem 1.2rem 1.3rem;
+    font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 900;
+    font-size: 1.25rem;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-top: 10px solid var(--b-face);
+    border-radius: 6px 6px 14px 14px;
+}
+/* studs on top of the coloured edge */
+.capability::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    bottom: calc(100% + 10px);
+    width: 78px;
+    height: 7px;
+    background: repeating-linear-gradient(90deg, var(--b-face) 0 22px, transparent 22px 28px);
+}
+.capability i { font-size: 1.3rem; }
+
 .skills-body {
     max-width: 1180px;
     margin: 0 auto;
@@ -197,12 +242,14 @@ svg.skill-icon { font-size: inherit; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
+    .capabilities-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .skills-deco-yellow,
     .skills-deco-red { display: none; }
 }
 
 @media (max-width: 760px) {
     .skills-header { grid-template-columns: 1fr; }
+    .capability { font-size: 1.05rem; padding: 1.3rem 0.95rem 1.1rem; }
     .skill-pile { padding-left: 0; }
     .skill-stack { font-size: clamp(17px, 5.4vw, 22px); }
     .skill-label.note {

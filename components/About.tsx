@@ -1,13 +1,12 @@
 import { Doodle, LooseBrick } from "./LegoBits";
-import RoleRotator from "./RoleRotator";
 
 const CV = "/Assets/Ebenezer_Obi_CV.pdf";
 
 const pillars = [
-  { label: ["Build", "Products"], icon: "fas fa-laptop-code", tone: "red" },
+  { label: ["Engineer", "Solutions"], icon: "fas fa-laptop-code", tone: "red" },
   { label: ["Design", "Experiences"], icon: "fas fa-palette", tone: "yellow" },
-  { label: ["Solve", "Problems"], icon: "far fa-lightbulb", tone: "green" },
-  { label: ["Explore", "New Ideas"], icon: "fas fa-user-group", tone: "blue" },
+  { label: ["Build", "Ventures"], icon: "fas fa-rocket", tone: "green" },
+  { label: ["Explore", "New Ideas"], icon: "far fa-lightbulb", tone: "blue" },
 ];
 
 export default function About() {
@@ -52,15 +51,29 @@ export default function About() {
 
           <h2 className="about-heading">
             I&rsquo;m Ebzé,
-            <RoleRotator />
+            <span className="about-heading-sub">
+              an engineer and founder<span className="hero-dot">.</span>
+            </span>
           </h2>
 
-          <p className="about-statement">
-            I turn ideas into real products, combining software engineering, artificial
-            intelligence and data to build things that matter. As a First Class Computer Science
-            graduate, I take work from first sketch to shipped, and I sweat the details that make
-            software reliable, useful and a joy to use.
-          </p>
+          <div className="about-statement">
+            <p>
+              I&apos;m Ebenezer Obi, a software engineer, founder and product builder based in
+              Liverpool, UK.
+            </p>
+            <p>
+              I combine software engineering, artificial intelligence and product design to turn
+              ideas into practical technology. I hold a First Class Honours degree in Computer
+              Science from the University of Chester and founded Learnoix, an AI-powered learning
+              platform.
+            </p>
+            <p>
+              I&apos;m particularly interested in building technology that addresses real-world
+              challenges across healthcare, education and other industries. My experience working in
+              adult social care has also shaped my interest in building technology that addresses
+              complex, real-world operational challenges.
+            </p>
+          </div>
 
           <ul className="about-pillars">
             {pillars.map((p) => (

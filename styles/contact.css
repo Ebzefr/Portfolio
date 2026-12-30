@@ -35,6 +35,9 @@
     color: #555555;
 }
 
+.contact-intro p { margin: 0 0 1em; }
+.contact-intro p:last-child { margin-bottom: 0; }
+
 /* ---------- Brick links ---------- */
 .contact-bricks {
     display: grid;

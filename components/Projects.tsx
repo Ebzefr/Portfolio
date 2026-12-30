@@ -4,6 +4,10 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { projects, type Project } from "@/data/projects";
 import { Doodle, LooseBrick } from "./LegoBits";
 
+// Scripted scrolling ignores CSS, so check the reduced-motion setting here.
+const scrollMotion = (): ScrollBehavior =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const link = project.live ?? project.github;
 
@@ -97,6 +101,8 @@ export default function Projects() {
     });
   }, []);
 
+  const shown = showAll ? projects : projects.filter((p) => p.featured);
+
   useEffect(() => {
     const t = trackRef.current;
     if (!t) return;
@@ -133,16 +139,16 @@ export default function Projects() {
     if (!t || !card) return;
     const step = card.offsetWidth + (parseFloat(getComputedStyle(t).columnGap) || 0);
     const target = (Math.round(t.scrollLeft / step) + dir) * step;
-    t.scrollTo({ left: Math.max(0, Math.min(target, t.scrollWidth - t.clientWidth)), behavior: "smooth" });
+    t.scrollTo({ left: Math.max(0, Math.min(target, t.scrollWidth - t.clientWidth)), behavior: scrollMotion() });
   };
 
   const toggleAll = () => {
-    if (showAll) sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (showAll) sectionRef.current?.scrollIntoView({ behavior: scrollMotion(), block: "start" });
     setShowAll(!showAll);
   };
 
   return (
-    <section id="project" ref={sectionRef} className={`work${showAll ? " work--all" : ""}${visible ? " is-visible" : ""}`}>
+    <section ref={sectionRef} className={`work${showAll ? " work--all" : ""}${visible ? " is-visible" : ""}`}>
       {/* decorative bricks */}
       <div className="work-deco" aria-hidden="true">
         <div className="work-deco-yellow bob">
@@ -219,7 +225,7 @@ export default function Projects() {
           aria-label="Projects"
           tabIndex={0}
         >
-          {projects.map((p, i) => (
+          {shown.map((p, i) => (
             <ProjectCard key={p.id} project={p} index={i} />
           ))}
         </div>

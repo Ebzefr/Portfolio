@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import HeroDecor from "./HeroDecor";
+import RoleRotator from "./RoleRotator";
 
 type Brick = {
   text: string;
@@ -93,9 +94,7 @@ export default function Hero() {
 
       <h1 className="hero-title">
         hey, I&rsquo;m Ebzé,
-        <span>
-          a software engineer<span className="hero-dot">.</span>
-        </span>
+        <RoleRotator />
       </h1>
 
       <div className="hero-actions">

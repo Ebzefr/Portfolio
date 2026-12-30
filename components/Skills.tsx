@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { skillGroups, type Skill } from "@/data/skills";
+import { capabilities, skillGroups, type Skill } from "@/data/skills";
 import { Doodle, LooseBrick } from "./LegoBits";
 
 // Small deterministic "randomness" so the pile looks hand-built but renders the same every time.
@@ -116,6 +116,18 @@ export default function Skills() {
             products, from the first prototype to production.
           </p>
         </header>
+
+        <div className="capabilities">
+          <h3 className="capabilities-title">What I do best</h3>
+          <ul className="capabilities-list">
+            {capabilities.map((c) => (
+              <li key={c.name} className={`capability lego--${c.color}`}>
+                <i className={c.icon} aria-hidden="true"></i>
+                <span>{c.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="skills-body">
           <div className="skill-pile" ref={pileRef}>

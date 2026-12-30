@@ -4,11 +4,14 @@ import {
   siClaude,
   siCloudflare,
   siCss3,
+  siDart,
   siDjango,
   siDotnet,
+  siExpo,
   siFigma,
   siFirebase,
   siFlask,
+  siFlutter,
   siGit,
   siGithub,
   siGitlab,
@@ -33,9 +36,11 @@ import {
   siSqlite,
   siStreamlit,
   siSupabase,
+  siSwift,
   siTailwindcss,
   siTypescript,
   siVercel,
+  siXcode,
 } from "simple-icons";
 
 /* Skills shown as Lego bricks. Each group is one brick colour.
@@ -53,14 +58,22 @@ export type SkillGroup = {
 const s = (name: string, icon: { path: string }): Skill => ({ name, svg: icon.path });
 const f = (name: string, fa: string): Skill => ({ name, fa });
 
+/* Strongest capabilities, highlighted above the toolkit. */
+export const capabilities: { name: string; icon: string; color: SkillGroup["color"] }[] = [
+  { name: "Software architecture", icon: "fas fa-sitemap", color: "red" },
+  { name: "Cross-platform development", icon: "fas fa-laptop-code", color: "yellow" },
+  { name: "AI integration and automation", icon: "fas fa-robot", color: "green" },
+  { name: "Product engineering", icon: "fas fa-cubes", color: "blue" },
+];
+
 export const skillGroups: SkillGroup[] = [
   {
     id: "languages",
     label: "Languages",
     color: "red",
     rows: [
-      [s("Python", siPython), s("JavaScript", siJavascript), s("TypeScript", siTypescript), s("R", siR)],
-      [f("C#", "fas fa-hashtag"), f("SQL", "fas fa-database"), s("Bash", siGnubash), s("HTML", siHtml5), s("CSS", siCss3)],
+      [s("Python", siPython), s("JavaScript", siJavascript), s("TypeScript", siTypescript), s("Dart", siDart), s("Swift", siSwift)],
+      [s("R", siR), f("C#", "fas fa-hashtag"), f("SQL", "fas fa-database"), s("Bash", siGnubash), s("HTML", siHtml5), s("CSS", siCss3)],
     ],
   },
   {
@@ -68,6 +81,7 @@ export const skillGroups: SkillGroup[] = [
     label: "Frameworks",
     color: "yellow",
     rows: [
+      [s("Flutter", siFlutter), f("SwiftUI", "fab fa-swift"), s("React Native", siReact)],
       [s("React", siReact), s("Next.js", siNextdotjs), s("Node.js", siNodedotjs), s("Flask", siFlask), s("Django", siDjango)],
       [s("ASP.NET", siDotnet), s("Tailwind", siTailwindcss), s("Bootstrap", siBootstrap), s("Shiny", siPosit), s("Streamlit", siStreamlit)],
     ],
@@ -77,19 +91,12 @@ export const skillGroups: SkillGroup[] = [
     label: "Tools",
     color: "blue",
     rows: [
+      [s("Expo", siExpo), s("Xcode", siXcode), s("Figma", siFigma), s("Illustrator", siAdobeillustrator)],
+      [s("Git", siGit), s("GitHub", siGithub), s("GitLab", siGitlab), s("Firebase", siFirebase), s("Supabase", siSupabase)],
       [
-        s("Git", siGit),
-        s("GitHub", siGithub),
-        s("GitLab", siGitlab),
-        s("Firebase", siFirebase),
-        s("Supabase", siSupabase),
         s("Vercel", siVercel),
         s("Jupyter", siJupyter),
-      ],
-      [
         s("Cloudflare R2", siCloudflare),
-        s("Figma", siFigma),
-        s("Illustrator", siAdobeillustrator),
         s("Claude Code", siClaude),
         f("Cursor", "fas fa-i-cursor"),
         s("RStudio", siRstudioide),
@@ -101,6 +108,7 @@ export const skillGroups: SkillGroup[] = [
     label: "Data & AI",
     color: "green",
     rows: [
+      [f("LLM integration", "fas fa-comment"), f("AI agents", "fas fa-microchip"), f("OCR", "fas fa-expand")],
       [
         s("Pandas", siPandas),
         s("NumPy", siNumpy),

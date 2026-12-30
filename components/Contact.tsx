@@ -85,11 +85,16 @@ export default function Contact() {
           great together<span className="hero-dot">.</span>
         </h2>
 
-        <p className="contact-intro">
-          Got a role, a project or an idea you want to bring to life? I&apos;d love to hear about
-          it. Whether it&apos;s tech, products or a collaboration, pick a brick below and let&apos;s
-          start building.
-        </p>
+        <div className="contact-intro">
+          <p>
+            Building something interesting? Exploring a partnership, collaboration or new
+            technology opportunity? I&apos;d love to connect.
+          </p>
+          <p>
+            Whether you&apos;re a founder, engineer, industry professional or someone with an
+            ambitious idea, pick a brick below and let&apos;s start building.
+          </p>
+        </div>
 
         <div className="contact-bricks">
           {links.map((l, i) => (
